@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -32,8 +33,19 @@ public class PostController {
     }
 
     @GetMapping
-    public List<Post> findAll() {
-        return postRepository.findAll();
+    public List<PostDto> findAll() {
+        List<Post> posts = postRepository.findAll();
+        List<PostDto> list = new ArrayList<>();
+        for (Post post : posts) {
+            PostDto postDto = new PostDto();
+            postDto.setId(post.getId());
+            postDto.setDescription(post.getDescription());
+            postDto.setCreatedAt(post.getCreatedAt());
+            postDto.setAuthor(post.getAuthor().getLogin());
+            list.add(postDto);
+        }
+        // n + 1
+        return list;
     }
 
     @GetMapping("/{id}")
@@ -46,7 +58,6 @@ public class PostController {
         postDto.setDescription(post.getDescription());
         postDto.setCreatedAt(post.getCreatedAt());
         postDto.setAuthor(post.getAuthor().getLogin());
-        postDto.setLikes(post.getLikes().size());
 
         return postDto;
     }
