@@ -75,3 +75,30 @@
 ```json
 
 ```
+
+
+
+
+```json
+{
+    "message": "Validation failed for argument [0] in public com.example.springjpaalibek.dto.UserDto com.example.springjpaalibek.controller.UserController.create(com.example.springjpaalibek.dto.UserCreateDto) with 2 errors: [Field error in object 'userCreateDto' on field 'email': rejected value [null]; codes [NotBlank.userCreateDto.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userCreateDto.email,email]; arguments []; default message [email]]; default message [Почта не должна быть пустой]] [Field error in object 'userCreateDto' on field 'login': rejected value [null]; codes [NotBlank.userCreateDto.login,NotBlank.login,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userCreateDto.login,login]; arguments []; default message [login]]; default message [Логин не должен быть пустым]]",
+    "timestamp": "2026-02-15T19:20:46.987925"
+}
+```
+
+```json
+{
+    "message": "Почта не должна быть пустой, Логин не должен быть пустым",
+    "timestamp": "2026-02-15T19:20:46.987925"
+}
+```
+
+```json
+{
+    "fields": [
+      "Почта не должна быть пустой",
+      "Логин не должен быть пустым"
+    ],
+    "timestamp": "2026-02-15T19:20:46.987925"
+}
+```

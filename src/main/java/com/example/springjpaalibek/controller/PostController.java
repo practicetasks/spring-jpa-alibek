@@ -34,7 +34,7 @@ public class PostController {
 
     @GetMapping
     public List<PostDto> findAll() {
-        List<Post> posts = postRepository.findAll();
+        List<Post> posts = postRepository.findAllWithAuthor();
         List<PostDto> list = new ArrayList<>();
         for (Post post : posts) {
             PostDto postDto = new PostDto();
